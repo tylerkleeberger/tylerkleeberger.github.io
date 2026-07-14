@@ -1,0 +1,15 @@
+{
+  "name": "tylerkleeberger.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Engineering portfolio for Tyler Kleeberger.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check-site.mjs && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

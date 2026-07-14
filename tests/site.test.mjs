@@ -30,7 +30,33 @@ test('all email links identify the address', () => {
   }
 });
 
-test('portfolio contains the two public artifact destinations', () => {
+test('portfolio contains the public artifact destinations', () => {
   assert.match(html, /github\.com\/tylerkleeberger\/claude-code-engineering-system/);
   assert.match(html, /github\.com\/tylerkleeberger\/repo-context-mcp/);
+  assert.match(html, /github\.com\/tylerkleeberger\/groundwork/);
+  assert.match(html, /tylerkleeberger\.github\.io\/workshop-decks/);
+});
+
+test('portfolio labels private and pre-launch work accurately', () => {
+  assert.match(html, /PRIVATE SYSTEMS · ARCHITECTURE ONLY/);
+  assert.match(html, /PERSONAL PRODUCT · PRIVATE · PRE-LAUNCH/);
+  assert.match(html, /zero public users/);
+  assert.match(html, /learning system/i);
+});
+
+test('portfolio does not identify protected clients or excluded systems', () => {
+  const protectedIdentifiers = [
+    'RestoreUnited',
+    'Reachwell',
+    'Payzer',
+    'GoCarrera',
+    'Timebug',
+    'Find Your Fit',
+    'FindYourFit',
+    'briebug-signal-monitoring',
+  ];
+
+  for (const identifier of protectedIdentifiers) {
+    assert.doesNotMatch(html, new RegExp(identifier, 'i'));
+  }
 });

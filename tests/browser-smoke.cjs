@@ -1,6 +1,8 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
+const portfolioUrl = process.env.PORTFOLIO_URL ?? 'http://127.0.0.1:4173';
+
 async function verifyViewport(browser, viewport, screenshotPath) {
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
@@ -12,16 +14,36 @@ async function verifyViewport(browser, viewport, screenshotPath) {
   });
   page.on('requestfailed', (request) => failedRequests.push(`${request.method()} ${request.url()}`));
 
-  await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await page.goto(portfolioUrl, { waitUntil: 'networkidle' });
   await page.waitForTimeout(650);
   assert.equal(await page.title(), 'Tyler Kleeberger — Full-Stack Software & AI Engineer');
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.locator('main').count(), 1);
   assert.equal(await page.locator('nav[aria-label="Primary navigation"]').count(), 1);
   assert.equal(await page.locator('img[src="portrait.jpeg"]').count(), 1);
+  assert.match(await page.locator('link[rel="stylesheet"]').getAttribute('href'), /^styles\.css\?v=/);
   assert.equal(await page.locator('a[href="https://github.com/tylerkleeberger/claude-code-engineering-system"]').count(), 1);
   assert.equal(await page.locator('a[href="https://github.com/tylerkleeberger/repo-context-mcp"]').count(), 1);
   assert.equal(await page.locator('a[href="https://github.com/tylerkleeberger/engineering-knowledge-lab"]').count(), 1);
+
+  const visualContract = await page.evaluate(() => {
+    const identityMark = document.querySelector('.identity-mark');
+    const caseGrid = document.querySelector('.case-grid');
+    const caseCard = document.querySelector('.case-card');
+    const capabilitySection = document.querySelector('.capability-section');
+    const body = document.body;
+    return {
+      identityBorder: getComputedStyle(identityMark).borderStyle,
+      caseGridDisplay: getComputedStyle(caseGrid).display,
+      caseCardBorder: getComputedStyle(caseCard).borderStyle,
+      capabilityBackground: getComputedStyle(capabilitySection).backgroundColor,
+      bodyBackground: getComputedStyle(body).backgroundColor,
+    };
+  });
+  assert.equal(visualContract.identityBorder, 'solid');
+  assert.equal(visualContract.caseGridDisplay, 'grid');
+  assert.equal(visualContract.caseCardBorder, 'solid');
+  assert.notEqual(visualContract.capabilityBackground, visualContract.bodyBackground);
 
   await page.screenshot({ path: screenshotPath.replace('.png', '-fold.png') });
 
@@ -68,7 +90,7 @@ async function verifyReducedMotion(browser) {
     reducedMotion: 'reduce',
   });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await page.goto(portfolioUrl, { waitUntil: 'networkidle' });
   const hidden = await page.locator('.reveal').evaluateAll((elements) =>
     elements.filter((element) => getComputedStyle(element).opacity === '0').length,
   );

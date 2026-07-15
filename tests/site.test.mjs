@@ -4,6 +4,12 @@ import test from 'node:test';
 
 const html = fs.readFileSync('index.html', 'utf8');
 
+test('versioned assets prevent stale deployed HTML and CSS combinations', () => {
+  assert.match(html, /href="styles\.css\?v=[^"]+"/);
+  assert.match(html, /src="script\.js\?v=[^"]+"/);
+  assert.match(html, /href="favicon\.svg\?v=[^"]+"/);
+});
+
 test('heading hierarchy does not skip levels', () => {
   const levels = [...html.matchAll(/<h([1-6])\b/g)].map((match) => Number(match[1]));
   assert.equal(levels[0], 1);

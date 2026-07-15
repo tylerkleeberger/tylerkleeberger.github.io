@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">TK monogram</title>
-  <rect width="64" height="64" rx="8" fill="#17201c" />
-  <path d="M10 16h25v7h-9v26h-7V23h-9zm27 0h8v14l10-14h9L51 33l14 16h-10L45 36v13h-8z" fill="#f4efe5" />
-  <rect x="10" y="53" width="44" height="4" fill="#e0522d" />
+  <rect width="64" height="64" rx="8" fill="#25313b" />
+  <path d="M10 16h25v7h-9v26h-7V23h-9zm27 0h8v14l10-14h9L51 33l14 16h-10L45 36v13h-8z" fill="#f7f3ed" />
+  <rect x="10" y="53" width="44" height="4" fill="#e76f61" />
 </svg>

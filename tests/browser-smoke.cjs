@@ -13,12 +13,17 @@ async function verifyViewport(browser, viewport, screenshotPath) {
   page.on('requestfailed', (request) => failedRequests.push(`${request.method()} ${request.url()}`));
 
   await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
-  assert.equal(await page.title(), 'Tyler Kleeberger — Agentic systems engineer');
+  await page.waitForTimeout(650);
+  assert.equal(await page.title(), 'Tyler Kleeberger — Full-Stack Software & AI Engineer');
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.locator('main').count(), 1);
   assert.equal(await page.locator('nav[aria-label="Primary navigation"]').count(), 1);
+  assert.equal(await page.locator('img[src="portrait.jpeg"]').count(), 1);
   assert.equal(await page.locator('a[href="https://github.com/tylerkleeberger/claude-code-engineering-system"]').count(), 1);
   assert.equal(await page.locator('a[href="https://github.com/tylerkleeberger/repo-context-mcp"]').count(), 1);
+  assert.equal(await page.locator('a[href="https://github.com/tylerkleeberger/engineering-knowledge-lab"]').count(), 1);
+
+  await page.screenshot({ path: screenshotPath.replace('.png', '-fold.png') });
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.ok(overflow <= 1, `horizontal overflow is ${overflow}px at ${viewport.width}px`);
@@ -37,12 +42,10 @@ async function verifyViewport(browser, viewport, screenshotPath) {
   );
   assert.deepEqual(smallTargets, [], `undersized targets: ${smallTargets.join(', ')}`);
 
-  const systemsLink = page.locator('a[href="#systems"]:visible').first();
-  if ((await systemsLink.count()) > 0) {
-    await systemsLink.click();
-    await page.waitForFunction(() => window.location.hash === '#systems');
-    assert.ok(await page.locator('#systems h2').isVisible());
-  }
+  const workLink = page.locator('a[href="#work"]:visible').first();
+  await workLink.click();
+  await page.waitForFunction(() => window.location.hash === '#work');
+  assert.ok(await page.locator('#work h2').isVisible());
 
   for (const section of await page.locator('main > section').all()) {
     await section.scrollIntoViewIfNeeded();
@@ -50,7 +53,9 @@ async function verifyViewport(browser, viewport, screenshotPath) {
   }
 
   await page.evaluate(() => window.scrollTo(0, 0));
-
+  await page.locator('.reveal').evaluateAll((elements) => {
+    for (const element of elements) element.classList.add('is-visible');
+  });
   await page.screenshot({ path: screenshotPath, fullPage: true });
   assert.deepEqual(consoleErrors, [], `console errors: ${consoleErrors.join('\n')}`);
   assert.deepEqual(failedRequests, [], `failed requests: ${failedRequests.join('\n')}`);

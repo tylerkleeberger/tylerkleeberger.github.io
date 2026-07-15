@@ -30,7 +30,58 @@ test('all email links identify the address', () => {
   }
 });
 
-test('portfolio contains the two public artifact destinations', () => {
+test('portfolio contains the current selected project destinations', () => {
   assert.match(html, /github\.com\/tylerkleeberger\/claude-code-engineering-system/);
   assert.match(html, /github\.com\/tylerkleeberger\/repo-context-mcp/);
+  assert.match(html, /github\.com\/tylerkleeberger\/engineering-knowledge-lab/);
+  assert.match(html, /tylerkleeberger\.github\.io\/workshop-decks/);
+  assert.doesNotMatch(html, /github\.com\/tylerkleeberger\/groundwork/);
+});
+
+test('portfolio uses the exact portrait asset and durable role title', () => {
+  assert.match(html, /src="portrait\.jpeg"/);
+  assert.match(html, /Full-Stack Software/);
+  assert.match(html, /AI Engineer/);
+});
+
+test('portfolio uses restrained maturity language without employer-sensitive labels', () => {
+  assert.match(html, /Product system · pre-launch/);
+  assert.match(html, /Direct SDK architecture/);
+  assert.match(html, /Python implementation was AI-assisted/i);
+  assert.doesNotMatch(html, /Active client product/i);
+  assert.doesNotMatch(html, /Public proof/i);
+  assert.doesNotMatch(html, /Private products and systems/i);
+});
+
+test('portfolio leads with real engineering work before selected projects', () => {
+  assert.ok(html.indexOf('id="work"') < html.indexOf('id="projects"'));
+  assert.match(html, /Production AI Feature Implementation/);
+  assert.match(html, /15 major Angular versions/);
+  assert.match(html, /Datadog\s+observability/);
+  assert.equal((html.match(/class="case-card reveal"/g) ?? []).length, 8);
+});
+
+test('portfolio describes a cross-tool engineering system and full delivery lifecycle', () => {
+  assert.match(html, /Claude Code, Codex, Cowork/);
+  assert.match(html, /60\/30\/10 deterministic\/rule\/model split/);
+  for (const stage of ['Discover', 'Define', 'Design', 'Establish', 'Build', 'Validate', 'Deploy']) {
+    assert.match(html, new RegExp(`>${stage}<`));
+  }
+  assert.match(html, />Operate &amp; Improve</);
+  assert.doesNotMatch(html, /\b3 years of software/);
+});
+
+test('portfolio carries the career arc without foregrounding software tenure', () => {
+  assert.match(html, /13 years/);
+  assert.match(html, /5 months/);
+  assert.match(html, /Full lifecycle/);
+  assert.doesNotMatch(html, /7 engagements/);
+  assert.match(html, /Career transition and learning system/);
+  assert.doesNotMatch(html, /Delivery scope/);
+});
+
+test('portfolio states the confidentiality boundary for enterprise work', () => {
+  assert.match(html, /Selected client engagements and products/);
+  assert.match(html, /Names and proprietary detail are omitted\s+to preserve confidentiality/);
+  assert.doesNotMatch(html, /data-client-name|data-employer-name/);
 });

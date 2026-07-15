@@ -13,12 +13,13 @@ async function verifyViewport(browser, viewport, screenshotPath) {
   page.on('requestfailed', (request) => failedRequests.push(`${request.method()} ${request.url()}`));
 
   await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
-  assert.equal(await page.title(), 'Tyler Kleeberger — Agentic systems engineer');
+  assert.equal(await page.title(), 'Tyler Kleeberger | Product & AI Engineer');
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.locator('main').count(), 1);
   assert.equal(await page.locator('nav[aria-label="Primary navigation"]').count(), 1);
   assert.equal(await page.locator('a[href="https://github.com/tylerkleeberger/claude-code-engineering-system"]').count(), 1);
   assert.equal(await page.locator('a[href="https://github.com/tylerkleeberger/repo-context-mcp"]').count(), 1);
+  assert.equal(await page.locator('a[href="https://github.com/tylerkleeberger/engineering-knowledge-lab"]').count(), 1);
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.ok(overflow <= 1, `horizontal overflow is ${overflow}px at ${viewport.width}px`);

@@ -33,15 +33,18 @@ test('all email links identify the address', () => {
 test('portfolio contains the public artifact destinations', () => {
   assert.match(html, /github\.com\/tylerkleeberger\/claude-code-engineering-system/);
   assert.match(html, /github\.com\/tylerkleeberger\/repo-context-mcp/);
-  assert.match(html, /github\.com\/tylerkleeberger\/groundwork/);
+  assert.match(html, /github\.com\/tylerkleeberger\/engineering-knowledge-lab/);
   assert.match(html, /tylerkleeberger\.github\.io\/workshop-decks/);
 });
 
 test('portfolio labels private and pre-launch work accurately', () => {
-  assert.match(html, /PRIVATE SYSTEMS · ARCHITECTURE ONLY/);
+  assert.match(html, /SELECTED PRIVATE WORK · ARCHITECTURE ONLY/);
   assert.match(html, /PERSONAL PRODUCT · PRIVATE · PRE-LAUNCH/);
   assert.match(html, /zero public users/);
-  assert.match(html, /learning system/i);
+  assert.match(html, /learning (system|experiment)/i);
+  assert.match(html, /PRIVATE FRAMEWORK PROTOTYPE/);
+  assert.match(html, /PRIVATE ENGAGEMENT-SYSTEM PROTOTYPE/);
+  assert.doesNotMatch(html, />Groundwork</);
 });
 
 test('portfolio does not identify protected clients or excluded systems', () => {

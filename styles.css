@@ -891,6 +891,12 @@ footer {
   text-transform: uppercase;
 }
 
+footer a {
+  display: inline-flex;
+  min-height: var(--target);
+  align-items: center;
+}
+
 .js .reveal {
   opacity: 0;
   transform: translateY(var(--space-4));
